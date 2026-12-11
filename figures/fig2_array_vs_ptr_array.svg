@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 555" width="920" height="555">
+  <defs>
+    <marker id="arr-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-r2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-p2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="555" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="32" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="17" font-weight="700" fill="#0f172a">二维数组（数组指针） vs. 指针数组（二级指针）底层内存拓扑对比</text>
+
+  <!-- ================= LEFT CARD: 2D ARRAY ================= -->
+  <rect x="16" y="48" width="434" height="418" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6"/>
+  <rect x="16" y="48" width="434" height="36" rx="8" fill="#eff6ff"/>
+  <text x="233" y="71" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">A. 真·二维数组：int arr[3][4] 与 int (*p)[4] = arr</text>
+
+  <text x="30" y="106" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#334155">内存形态：单一连续内存块（3 × 4 × 4B = 48 Bytes 紧邻排列）</text>
+
+  <!-- Pointer box p -->
+  <rect x="28" y="138" width="88" height="48" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="72" y="158" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11.5" font-weight="700" fill="#1e40af">p (8B)</text>
+  <text x="72" y="176" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10" fill="#1e3a8a">int (*)[4]</text>
+  <line x1="116" y1="156" x2="152" y2="156" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-b2)"/>
+
+  <!-- Row 0 -->
+  <text x="158" y="132" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">第 0 行 arr[0] (+0B ~ +15B)</text>
+  <rect x="158" y="138" width="44" height="36" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="180" y="161" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">1</text>
+  <rect x="202" y="138" width="44" height="36" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="224" y="161" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">2</text>
+  <rect x="246" y="138" width="44" height="36" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="268" y="161" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">3</text>
+  <rect x="290" y="138" width="44" height="36" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="312" y="161" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">4</text>
+
+  <!-- Row 1 -->
+  <text x="158" y="198" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#047857">第 1 行 arr[1] (紧接 +16B ~ +31B)</text>
+  <rect x="158" y="204" width="44" height="36" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="180" y="227" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">5</text>
+  <rect x="202" y="204" width="44" height="36" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="224" y="227" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">6</text>
+  <rect x="246" y="204" width="44" height="36" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="268" y="227" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">7</text>
+  <rect x="290" y="204" width="44" height="36" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="312" y="227" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">8</text>
+
+  <!-- Row 2 -->
+  <text x="158" y="264" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#475569">第 2 行 arr[2] (紧接 +32B ~ +47B)</text>
+  <rect x="158" y="270" width="44" height="36" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="180" y="293" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">9</text>
+  <rect x="202" y="270" width="44" height="36" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="224" y="293" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">10</text>
+  <rect x="246" y="270" width="44" height="36" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="268" y="293" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">11</text>
+  <rect x="290" y="270" width="44" height="36" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="312" y="293" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#0f172a">12</text>
+
+  <!-- Jump arrow p -> p+1 cleanly clear of text -->
+  <path d="M 338 156 C 378 156, 378 222, 338 222" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-r2)"/>
+  <text x="374" y="185" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#dc2626">p + 1</text>
+  <text x="374" y="202" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">跨整行 +16B</text>
+
+  <text x="86" y="226" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="10" fill="#64748b">物理地址首尾紧邻</text>
+  <text x="86" y="242" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="10" fill="#64748b">无额外指针表开销</text>
+
+  <!-- Explanation Box Left -->
+  <rect x="28" y="320" width="410" height="132" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="342" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">退化与步长推导（为什么二维数组名不能赋给 int**）：</text>
+  <text x="40" y="363" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">• arr 的第 0 个元素是整行一维数组 int[4]，故 arr 退化为 &amp;arr[0]</text>
+  <text x="40" y="383" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">• p + 1 按所指对象 int[4] 跨步：步长 = 4 × 4B = 16B（跳整行）</text>
+  <text x="40" y="403" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">• *p 得到一维数组 arr[0] 整体，再退化为 &amp;arr[0][0] (步长 4B)</text>
+  <text x="40" y="423" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">• 寻址机制：编译期算偏移 *(base + i*4 + j)，仅 1 次内存读取！</text>
+  <text x="40" y="442" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="10.5" fill="#64748b">（同理：列数 4 决定行步长，故二维数组传参绝不能省略列数！）</text>
+
+  <!-- ================= RIGHT CARD: POINTER ARRAY ================= -->
+  <rect x="470" y="48" width="434" height="418" rx="8" fill="#f8fafc" stroke="#c4b5fd" stroke-width="1.6"/>
+  <rect x="470" y="48" width="434" height="36" rx="8" fill="#f5f3ff"/>
+  <text x="687" y="71" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="14" font-weight="700" fill="#6d28d9">B. 指针数组：int* all[3] 与二级指针 int** w = all</text>
+
+  <text x="484" y="106" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#334155">内存形态：连续指针表（3 × 8B = 24B） + 离散独立数据行</text>
+
+  <!-- Pointer box w -->
+  <rect x="482" y="142" width="82" height="48" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="523" y="162" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11.5" font-weight="700" fill="#5b21b6">w (8B)</text>
+  <text x="523" y="180" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" fill="#4c1d95">int**</text>
+  <line x1="564" y1="160" x2="600" y2="160" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-p2)"/>
+
+  <!-- Pointer Array all[0..2] -->
+  <text x="640" y="130" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#6d28d9">all[3] (指针表)</text>
+  <rect x="604" y="138" width="72" height="44" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="640" y="156" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#5b21b6">all[0]</text>
+  <text x="640" y="173" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="9.5" fill="#64748b">addr: arr1</text>
+
+  <rect x="604" y="182" width="72" height="44" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="640" y="200" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#5b21b6">all[1]</text>
+  <text x="640" y="217" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="9.5" fill="#64748b">addr: arr2</text>
+
+  <rect x="604" y="226" width="72" height="44" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="640" y="244" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#5b21b6">all[2]</text>
+  <text x="640" y="261" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="9.5" fill="#64748b">addr: arr3</text>
+
+  <!-- Step w -> w+1 -->
+  <path d="M 602 166 C 578 166, 578 204, 602 204" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-r2)"/>
+  <text x="546" y="218" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10" font-weight="700" fill="#dc2626">w + 1 (+8B)</text>
+  <text x="546" y="233" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="9.5" fill="#dc2626">跳 1 个指针槽</text>
+
+  <!-- Separate blocks arr1[3], arr2[5], arr3[4] -->
+  <line x1="676" y1="160" x2="722" y2="144" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-g2)"/>
+  <text x="728" y="125" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10" fill="#047857">arr1[3] (0x1040, 长3)</text>
+  <rect x="728" y="130" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="744" y="150" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">1</text>
+  <rect x="760" y="130" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="776" y="150" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">2</text>
+  <rect x="792" y="130" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="808" y="150" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">3</text>
+
+  <line x1="676" y1="204" x2="722" y2="204" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-g2)"/>
+  <text x="728" y="185" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10" fill="#047857">arr2[5] (0x2080, 长5)</text>
+  <rect x="728" y="190" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="744" y="210" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">1</text>
+  <rect x="760" y="190" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="776" y="210" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">2</text>
+  <rect x="792" y="190" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="808" y="210" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">3</text>
+  <rect x="824" y="190" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="840" y="210" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">4</text>
+  <rect x="856" y="190" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="872" y="210" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">5</text>
+
+  <line x1="676" y1="248" x2="722" y2="266" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-g2)"/>
+  <text x="728" y="247" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10" fill="#047857">arr3[4] (0x18C0, 长4)</text>
+  <rect x="728" y="252" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="744" y="272" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">1</text>
+  <rect x="760" y="252" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="776" y="272" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">2</text>
+  <rect x="792" y="252" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="808" y="272" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">3</text>
+  <rect x="824" y="252" width="32" height="30" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="840" y="272" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">4</text>
+
+  <!-- Explanation Box Right -->
+  <rect x="482" y="320" width="410" height="132" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="494" y="342" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">退化与步长推导（为什么指针数组名退化为二级指针）：</text>
+  <text x="494" y="363" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">• all 的第 0 个元素本身是 int* 指针变量，故 all 退化为 int** (&amp;all[0])</text>
+  <text x="494" y="383" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">• w + 1 按所指对象 int* 跨步：步长恒为 8 Bytes，与各行长度无关</text>
+  <text x="494" y="403" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">• *w 读出槽内保存的真实行地址（如 arr1），*(*w + j) 再向该行偏移取值</text>
+  <text x="494" y="423" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#6d28d9">• 寻址机制：2 次内存读取（先查指针表拿地址，再访目标行），支持不等长行！</text>
+  <text x="494" y="442" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="10.5" fill="#64748b">（典型场景：char* arr[] = {"hello", "world"} 或命令行参数 char* argv[]）</text>
+
+  <!-- Bottom Precedence Rule Banner -->
+  <rect x="16" y="476" width="888" height="64" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="460" y="497" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="12" font-weight="700" fill="#92400e">核心语法辨析口诀：下标 [] 优先级高于 *，圆括号 () 强制改变结合顺序</text>
+  <text x="460" y="516" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" fill="#1e293b">• int (*p)[4]：p 先与 * 结合 → 本质是【1 个指针】（指向含 4 个 int 的一维数组）</text>
+  <text x="460" y="533" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" fill="#1e293b">• int* all[3]：all 先与 [3] 结合 → 本质是【1 个数组】（里面装着 3 个 int* 指针元素）</text>
+</svg>

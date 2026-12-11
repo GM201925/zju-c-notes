@@ -1,0 +1,34 @@
+# LaTeX 编译中间文件
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex*
+*.fdb_latexmk
+*.fls
+*.xdv
+*.dvi
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*-blx.bib
+*.idx
+*.ilg
+*.ind
+*.listing
+*.nav
+*.snm
+*.vrb
+
+# minted 缓存
+_minted*
+*.pyg
+*.minted
+
+# 整本讲义的编译产物与插图源文件
+/*.pdf
+!figures/*.pdf
+!figures/*.svg

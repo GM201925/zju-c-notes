@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 575" width="880" height="575">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="880" height="575" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="440" y="32" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="17" font-weight="700" fill="#0f172a">C 语言进程虚拟内存空间布局与动态分配模型（低地址 → 高地址）</text>
+
+  <!-- Address Axis (Left) -->
+  <text x="64" y="64" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#1e293b">高地址</text>
+  <text x="64" y="80" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" fill="#64748b">0x7fff...</text>
+  <line x1="64" y1="518" x2="64" y2="92" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="64" y="538" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="12" font-weight="700" fill="#1e293b">低地址</text>
+  <text x="64" y="554" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" fill="#64748b">0x0040...</text>
+
+  <!-- 1. STACK (Top, grows down) -->
+  <rect x="116" y="52" width="348" height="82" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="132" y="76" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">栈区 Stack</text>
+  <rect x="394" y="60" width="58" height="20" rx="4" fill="#dbeafe"/>
+  <text x="423" y="74" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#1e40af">rw-</text>
+  <text x="132" y="99" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11.5" fill="#1e293b">函数运行栈帧：形参、局部变量、局部数组</text>
+  <text x="132" y="120" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#475569">入栈自动分配，函数返回出栈即销毁（深递归易栈溢出）</text>
+
+  <!-- Free Space Between Stack & Heap -->
+  <rect x="116" y="138" width="348" height="74" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="212" y1="134" x2="212" y2="168" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="212" y="187" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">栈向低地址向下增长 ↓</text>
+  <line x1="368" y1="216" x2="368" y2="182" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="368" y="168" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#047857">↑ 堆向高地址向上增长</text>
+
+  <!-- 2. HEAP (Grows up) -->
+  <rect x="116" y="216" width="348" height="90" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="132" y="240" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="14" font-weight="700" fill="#047857">堆区 Heap</text>
+  <rect x="394" y="224" width="58" height="20" rx="4" fill="#d1fae5"/>
+  <text x="423" y="238" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#065f46">rw-</text>
+  <text x="132" y="264" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11.5" fill="#1e293b">手动申请空间：malloc / calloc / realloc</text>
+  <text x="132" y="286" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#475569">不调用 free() 则驻留至进程结束（忘释放 → 内存泄漏）</text>
+
+  <!-- 3. BSS -->
+  <rect x="116" y="316" width="348" height="58" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="132" y="339" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#b45309">未初始化静态/全局区 (.bss)</text>
+  <rect x="394" y="324" width="58" height="20" rx="4" fill="#fef3c7"/>
+  <text x="423" y="338" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#92400e">rw-</text>
+  <text x="132" y="361" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">未显式赋初值的全局与 static 变量（启动时自动清 0）</text>
+
+  <!-- 4. DATA -->
+  <rect x="116" y="382" width="348" height="58" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="132" y="405" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#92400e">已初始化静态/全局区 (.data)</text>
+  <rect x="394" y="390" width="58" height="20" rx="4" fill="#fde68a"/>
+  <text x="423" y="404" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#78350f">rw-</text>
+  <text x="132" y="427" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">已赋初值的全局与 static 局部变量（出栈不销毁）</text>
+
+  <!-- 5. RODATA -->
+  <rect x="116" y="448" width="348" height="52" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="132" y="470" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#be123c">常量区 (.rodata)</text>
+  <rect x="394" y="455" width="58" height="20" rx="4" fill="#ffe4e6"/>
+  <text x="423" y="469" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#9f1239">r-- 只读</text>
+  <text x="132" y="490" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">字符串字面量（如 "abc"，常量可复用，写操作崩溃）</text>
+
+  <!-- 6. TEXT -->
+  <rect x="116" y="508" width="348" height="48" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="132" y="529" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#1e293b">代码区 (.text)</text>
+  <rect x="394" y="514" width="58" height="20" rx="4" fill="#e2e8f0"/>
+  <text x="423" y="528" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="10.5" font-weight="700" fill="#334155">r-x 只读</text>
+  <text x="132" y="547" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#475569">编译链接生成的二进制机器指令，运行时加载至此</text>
+
+  <!-- RIGHT PANEL A: Stack vs ROData -->
+  <rect x="490" y="52" width="372" height="130" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="504" y="75" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="13" font-weight="700" fill="#1e293b">经典辨析：指针指向常量区 vs 栈上字符数组</text>
+  <text x="504" y="99" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11.5" fill="#be123c">char* p = "abc";   p[0] = 'm'; // 错误 (UB)</text>
+  <text x="504" y="117" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#475569">• p 是栈上 8B 指针，但 "abc" 在只读常量区，禁止改写</text>
+  <text x="504" y="143" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11.5" fill="#047857">char q[] = "abc";  q[0] = 'c'; // 合法</text>
+  <text x="504" y="161" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#475569">• 用字面量初始化栈数组，在栈帧拷贝独立副本，可自由修改</text>
+
+  <!-- Connector from Heap to Right Panel B -->
+  <line x1="464" y1="261" x2="488" y2="261" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+
+  <!-- RIGHT PANEL B: Heap Functions & Chunk Metadata -->
+  <rect x="490" y="196" width="372" height="248" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="504" y="220" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="13" font-weight="700" fill="#065f46">堆内存块底层结构与三大分配函数</text>
+
+  <!-- Chunk diagram -->
+  <rect x="504" y="232" width="118" height="38" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="563" y="249" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#1e293b">隐藏块头元数据</text>
+  <text x="563" y="264" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="9.5" fill="#334155">(记录块大小等)</text>
+  <rect x="622" y="232" width="224" height="38" rx="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="734" y="249" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#047857">用户可见数据区 (User Data)</text>
+  <text x="734" y="264" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="9.5" fill="#475569">p[0], p[1], ... (按字节开辟)</text>
+  <line x1="622" y1="292" x2="622" y2="274" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="630" y="290" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#065f46">↑ 返回指针 p（free(p) 凭前方元数据释放整块）</text>
+
+  <text x="504" y="317" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">1. malloc(size)</text>
+  <text x="516" y="335" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">按字节分配未初始化空间（含随机残留值），返回 void*</text>
+  <text x="504" y="357" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">2. calloc(n, size)</text>
+  <text x="516" y="375" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">分配 n × size 字节并全部初始化清 0</text>
+  <text x="504" y="397" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK SC', monospace" font-size="11" font-weight="700" fill="#0f172a">3. realloc(p, new_sz)</text>
+  <text x="516" y="415" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">原地扩展或异地搬迁（自动拷贝旧数据并 free 旧块）；</text>
+  <text x="516" y="432" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#b45309">失败返回 NULL 且原块不释放，务必用 p_temp 过渡接收！</text>
+
+  <!-- RIGHT PANEL C: Scope vs Lifetime -->
+  <rect x="490" y="456" width="372" height="100" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="504" y="479" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="13" font-weight="700" fill="#92400e">存储期（生命周期） ≠ 作用域（可见范围）</text>
+  <text x="504" y="501" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">• static 局部变量：存在静态区（全程不销毁），仅函数内可见</text>
+  <text x="504" y="521" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">• static 全局变量：存在静态区，限制仅当前 .c 源文件可见</text>
+  <text x="504" y="541" font-family="'Noto Sans CJK SC', 'Inter', sans-serif" font-size="11" fill="#334155">• 普通局部变量返回地址 → 悬空指针；加 static 后才安全</text>
+</svg>
