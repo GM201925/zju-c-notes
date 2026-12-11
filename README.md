@@ -31,7 +31,7 @@
 
 
 1. **TeX 环境**：需安装完整版 **TeX Live 2024 / 2025+**（包含 `elegantbook` 文档类及内置 `latexminted` 的新版 `minted` 宏包）。
-2. **可选字体**：源码默认优先调用 [霞鹜新晰黑](https://github.com/lxgw/LxgwNeoXiHei)（`LXGWNeoXiHei.ttf`）、[霞鹜文楷 GB Lite](https://github.com/lxgw/LxgwWenKai-Lite)（`LXGWWenKaiGBLite-Regular.ttf`）与 [思源宋体 / Noto Serif SC](https://github.com/notofonts/noto-cjk/tree/main/Serif)（`NotoSerifSC-VF.ttf`）；若系统未安装上述字体，会自动回退至 TeX Live 内置的 `Fandol` 字库与 `JetBrains Mono` 等宽字体，无需额外配置亦可正常编译。
+2. **可选字体**：源码默认优先调用 [**霞鹜新晰黑**](https://github.com/lxgw/LxgwNeoXiHei)（`LXGWNeoXiHei.ttf`）、[**霞鹜文楷 GB Lite**](https://github.com/lxgw/LxgwWenKai-Lite)（`LXGWWenKaiGBLite-Regular.ttf`）与 [**思源宋体 / Noto Serif SC**](https://github.com/notofonts/noto-cjk/tree/main/Serif)（`NotoSerifSC-VF.ttf`）；若系统未安装上述字体，会自动回退至 TeX Live 内置的 `Fandol` 字库与 `JetBrains Mono` 等宽字体，无需额外配置亦可正常编译。
 
 在仓库根目录下执行两次编译以生成代码高亮与目录：
 
